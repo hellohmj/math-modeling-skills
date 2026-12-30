@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数学建模竞赛方法论 · Skill 总览</title>
+<style>
+  :root{
+    --bg:#f7f8fa; --card:#ffffff; --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+    --accent:#2563eb; --accent-soft:#eff6ff; --tag:#eef2ff; --tag-ink:#3730a3;
+    --ok:#059669; --warn:#b45309;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7}
+  .wrap{max-width:1180px;margin:0 auto;padding:32px 24px 64px}
+  header{background:linear-gradient(135deg,#1e40af,#2563eb);color:#fff;border-radius:16px;padding:34px 38px;margin-bottom:24px;box-shadow:0 10px 30px rgba(37,99,235,.15)}
+  header h1{margin:0 0 8px;font-size:28px;letter-spacing:.5px}
+  header p{margin:0;opacity:.92;font-size:14px}
+  .stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
+  .stat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:10px 16px;min-width:130px}
+  .stat b{display:block;font-size:22px;line-height:1.2}
+  .stat span{font-size:12px;opacity:.9}
+  nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+  nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 17px;border-radius:9px;cursor:pointer;font-size:14px;font-weight:500;transition:.15s}
+  nav button:hover{border-color:var(--accent)}
+  nav button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+  section{display:none}
+  section.active{display:block}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:22px 26px;margin-bottom:16px}
+  .card h2{margin:0 0 6px;font-size:19px;color:#111827}
+  .card h3{margin:18px 0 8px;font-size:15px;color:#1e40af}
+  .sub{color:var(--muted);font-size:13px;margin:0 0 14px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#f9fafb;font-weight:600;color:#374151;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  .tag{display:inline-block;background:var(--tag);color:var(--tag-ink);border-radius:6px;padding:2px 7px;font-size:12px;margin:2px 4px 2px 0}
+  .muted{color:var(--muted)}
+  .chain{border-left:3px solid var(--accent);padding:10px 14px;margin:10px 0;background:#f8fafc;border-radius:0 8px 8px 0}
+  .chain b{color:#1e40af}
+  .flow{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12.5px;background:#f1f5f9;border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-x:auto;white-space:pre-wrap;color:#334155}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+  .mini{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+  .mini h4{margin:0 0 6px;font-size:14px;color:#1e40af}
+  .mini p{margin:0;font-size:13px;color:#4b5563}
+  ul{margin:6px 0 0;padding-left:20px;font-size:13.5px}
+  li{margin:4px 0}
+  .note{background:var(--accent-soft);border:1px solid #bfdbfe;border-radius:10px;padding:12px 16px;font-size:13px;color:#1e3a8a;margin-top:14px}
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:28px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>数学建模竞赛方法论 · Skill 总览</h1>
+  <p>覆盖全部数学建模与统计建模赛事 · 从阶梯思路、模型方法推导到整篇论文直出 · 全篇脱敏，不含个人与单位信息</p>
+  <div class="stats">
+    <div class="stat"><b>6</b><span>赛制家族全覆盖</span></div>
+    <div class="stat"><b>20+</b><span>模型完整推导</span></div>
+    <div class="stat"><b>7</b><span>论文与工作表资产</span></div>
+    <div class="stat"><b>19</b><span>可复用建模链路</span></div>
+    <div class="stat"><b>L0—L5</b><span>整篇论文直出</span></div>
+  </div>
+</header>
+
+<nav>
+  <button class="active" data-t="staircase">阶梯直出</button>
+  <button data-t="competitions">赛事全景</button>
+  <button data-t="templates">写作模板</button>
+  <button data-t="models">模型决策</button>
+  <button data-t="chains">组合链路</button>
+  <button data-t="quality">质量与匿名</button>
+</nav>
+
+<section id="staircase" class="active">
+  <div class="card">
+    <h2>五阶梯直出流水线（L0 → L5）</h2>
+    <p class="sub">给出赛题与数据即可一次跑通；也可停在任意阶梯，只输出思路、推导或某一章。</p>
+    <div class="flow">L0 输入登记与赛制判定（四本台账）
+→ L1 破题与问题拆解（五要素表 + 技术路线）
+→ L2 阶梯式建模方案（基线 → 进阶 → 稳健）
+→ L3 模型方法推导、求解与检验（完整公式链 + 必做检验）
+→ L4 整篇论文直出（按赛制骨架，摘要/正文/图表/附件数值一致）
+→ L5 质检、匿名化与提交物打包（audit_paper + check_anonymity）</div>
+    <h3>六大赛制家族适配</h3>
+    <table>
+      <thead><tr><th style="width:16%">家族</th><th style="width:34%">代表赛事类型</th><th>核心结构与交付</th></tr></thead>
+      <tbody>
+        <tr><td><b>A 中文综合数模</b></td><td>国赛、各类中文杯赛、网络挑战赛各阶段</td><td>摘要→重述→分析→假设→符号→预处理→逐问建模检验→评价→结论→附录；匿名论文+结果表+代码</td></tr>
+        <tr><td><b>B 英文数模</b></td><td>国际 MCM/ICM、亚太及国际邀请赛</td><td>Summary Sheet + Our Work + 逐问建模 + Model Evaluation + 备忘录/公开信/政策简报</td></tr>
+        <tr><td><b>C 统计建模</b></td><td>本科/研究生统计建模大赛及省赛</td><td>绪论（综述/创新点）→ 数据来源与指标 → 专题模型章 → 结论建议；匿名版+承诺书+查重+代码包</td></tr>
+        <tr><td><b>D 市场调查</b></td><td>市调赛及同类调研竞赛</td><td>抽样方案与样本量 → 问卷质量控制 → 信效度 → 描述统计 → 专题分析 → 分层建议 + 问卷附录</td></tr>
+        <tr><td><b>E 数据建模专项</b></td><td>大数据挑战赛、数字经济与行业算法赛</td><td>业务定义 → 特征工程 → 指标体系 → 主模型与基线对比 → 落地方案与可视化</td></tr>
+        <tr><td><b>F 报告与开放命题</b></td><td>课外学术、期刊稿、投资分析、无数据题</td><td>学术论文 / 投资报告 / 框架模型 + 自建数据来源设计 + 算例仿真，禁止虚构实测值</td></tr>
+      </tbody>
+    </table>
+    <h3>直出资产与调用方式</h3>
+    <div class="grid">
+      <div class="mini"><h4>装配母版与工作表</h4><p><code>paper_master.md</code> 管四本台账（符号/数值/图表/公式）；<code>problem_breakdown.md</code> 填破题与三级方案；<code>derivation_sheet.md</code> 写单模型推导卡；4 套 outline 按赛制装配。</p></div>
+      <div class="mini"><h4>模型推导手册</h4><p><code>model-derivations.md</code> 覆盖赋权评价、时序预测、分类聚类、优化决策、统计调查、机理建模六大模块 20+ 模型，含完整推导链、参数求解与必做检验。</p></div>
+      <div class="mini"><h4>一致性审计与匿名</h4><p><code>audit_paper.py</code> 检查章节完整、图表公式编号、占位符与摘要正文数值一致；<code>check_anonymity.py</code> 扫描身份标签与联系方式。</p></div>
+      <div class="mini"><h4>常用指令</h4><p>「按数模 Skill 写整篇论文」直出全篇；「先给阶梯思路」停在 L2；「推导 XX 模型」执行 L3；「检查论文与匿名性」执行 L5。</p></div>
+    </div>
+    <div class="note">硬性约束：不虚构数值（未计算处显式标注待计算）、模型必有推导与检验、摘要/正文/图表/附件数值五处一致、全程脱敏。</div>
+  </div>
+</section>
+
+<section id="competitions">
+  <div class="card">
+    <h2>赛事内容与建模方法对照</h2>
+    <p class="sub">按赛制分为综合数模、统计与调查、数据/行业专项三类；点击各标签查看对应详细文档。</p>
+    <table>
+      <thead><tr><th style="width:26%">赛事 / 赛题</th><th style="width:34%">赛题内容</th><th>主要模型与方法</th></tr></thead>
+      <tbody>
+        <tr><td><b>全国大学生数学建模竞赛</b><br>农作物种植方案优化</td><td>华北乡村 2024—2030 年种植规划，含地块、季次、不重茬、豆类轮作、超量销售、不确定风险与作物替代互补</td><td><span class="tag">线性规划</span><span class="tag">鲁棒优化</span><span class="tag">贪心算法</span><span class="tag">模拟退火</span><span class="tag">Monte Carlo</span><span class="tag">Spearman</span><span class="tag">需求交叉弹性</span></td></tr>
+        <tr><td><b>美国大学生数学建模竞赛 MCM/ICM</b><br>网球得分流与"动量"</td><td>量化比赛动量、分析得分流与走势、评估球员动量敏感性、撰写教练备忘录</td><td><span class="tag">小波变换</span><span class="tag">GM(1,1)</span><span class="tag">熵权 TOPSIS</span><span class="tag">Pearson</span></td></tr>
+        <tr><td><b>亚太大学生数学建模竞赛 APMCM</b><br>新能源电动汽车发展趋势</td><td>影响因素、未来十年预测、对传统汽车产业冲击、抵制政策影响、生态环境效应、公开信</td><td><span class="tag">Logistic 回归</span><span class="tag">GM(1,1)</span><span class="tag">SVR/SVM</span><span class="tag">KNN</span><span class="tag">决策树</span><span class="tag">TOPSIS</span><span class="tag">Lasso</span></td></tr>
+        <tr><td><b>华数杯</b><br>外国游客 144 小时旅游规划</td><td>景点评分清洗、城市吸引力评价与 top50 筛选、多目标路线与费用/时间优化</td><td><span class="tag">熵权 TOPSIS</span><span class="tag">贪心算法</span><span class="tag">模拟退火</span><span class="tag">线性规划</span><span class="tag">Nelder-Mead</span></td></tr>
+        <tr><td><b>电工杯</b><br>大学生平衡膳食食谱优化</td><td>男女膳食营养评价、以氨基酸评分最大与费用最低为目标设计日/周食谱</td><td><span class="tag">IQR/3σ</span><span class="tag">氨基酸评分 AAS</span><span class="tag">遗传算法</span><span class="tag">贪心算法</span><span class="tag">模拟退火</span></td></tr>
+        <tr><td><b>数维杯 / 计量经济专题</b><br>生物质与煤炭共热解优化</td><td>INS 与混合比例对焦油/水/焦渣产率影响、交互效应、最优配比求解</td><td><span class="tag">Q-Q 检验</span><span class="tag">最小二乘</span><span class="tag">交互效应</span><span class="tag">WLS</span><span class="tag">2SLS</span><span class="tag">非线性回归</span><span class="tag">似然比检验</span></td></tr>
+        <tr><td><b>认证杯网络挑战赛</b><br>保暖纤维（一、二阶段）</td><td>一阶段：纤维保暖能力指标体系与排名；二阶段：纤维截面形状与尺寸优化</td><td><span class="tag">t-SNE</span><span class="tag">熵权 TOPSIS</span><span class="tag">岭回归</span><span class="tag">热阻模型</span><span class="tag">模拟退火-粒子群</span><span class="tag">图像处理</span></td></tr>
+        <tr><td><b>认证杯网络挑战赛</b><br>碳板跑鞋优化 / 心脏危险事件</td><td>运动表现优化与碳纤维排布；心电信号异常识别与危险事件分类</td><td><span class="tag">灰色关联</span><span class="tag">CART</span><span class="tag">卡方检验</span><span class="tag">小波</span><span class="tag">K-means</span><span class="tag">随机森林</span><span class="tag">XGBoost</span></td></tr>
+        <tr><td><b>认证杯国际赛（小美赛）</b><br>太阳黑子周期与预测</td><td>太阳活动周期识别、未来周期起止预测、活动强度聚类与地球气候异常关联</td><td><span class="tag">小波分析</span><span class="tag">GM(1,1)</span><span class="tag">模糊聚类</span><span class="tag">Logistic 回归</span></td></tr>
+        <tr><td><b>全国大学生统计建模大赛</b><br>AI 环保 / 智慧医疗 / 黄金价格</td><td>公众认可度与效果；智慧医疗满意度与前景；AIGC 辅助金价多维度预测</td><td><span class="tag">信效度</span><span class="tag">RFE</span><span class="tag">GBDT</span><span class="tag">CRITIC</span><span class="tag">模糊综合评价</span><span class="tag">BP</span><span class="tag">ARIMA</span><span class="tag">XGBoost</span><span class="tag">LSTM</span><span class="tag">SEM</span></td></tr>
+        <tr><td><b>市场调查与分析大赛</b><br>自媒体创业 / 有机农产品食品安全</td><td>认知—意愿—影响因素—前景四板块；智慧监管下食品安全认知与购买意愿</td><td><span class="tag">抽样设计</span><span class="tag">信效度</span><span class="tag">卡方</span><span class="tag">聚类</span><span class="tag">灰色关联</span><span class="tag">Logistic</span><span class="tag">AMOS-SEM</span><span class="tag">CART</span><span class="tag">LightGBM</span><span class="tag">SARIMA</span></td></tr>
+        <tr><td><b>中国高校大数据挑战赛</b><br>行业技能培训能力评价</td><td>入学/离校成绩关联、机构能力分类排名、评价指标体系与成绩预测</td><td><span class="tag">库克距离</span><span class="tag">Pearson+GRA</span><span class="tag">因子得分</span><span class="tag">熵权 TOPSIS</span><span class="tag">决策树</span><span class="tag">随机森林</span></td></tr>
+        <tr><td><b>大学生数字经济与数据建模创新大赛</b><br>电商因素 / 自媒体电商前景</td><td>年龄与性别对电商销售额影响；数字经济测度、驱动路径与销售预测</td><td><span class="tag">列联分析</span><span class="tag">似然比检验</span><span class="tag">SVM 拟合</span><span class="tag">KNN</span><span class="tag">熵值法</span><span class="tag">SEM</span><span class="tag">ARIMA</span></td></tr>
+        <tr><td><b>挑战杯 / 金融投资创新大赛</b></td><td>新能源汽车发展六问与公开信；虚拟仿真交易投资组合分析与收益复盘</td><td><span class="tag">Logistic</span><span class="tag">多元线性回归</span><span class="tag">财务估值</span><span class="tag">KDJ 技术指标</span><span class="tag">组合投资</span></td></tr>
+      </tbody>
+    </table>
+    <div class="note">完整 20+ 条目、分问拆解与写作要点见 Skill 内 <code>references/competitions.md</code>。</div>
+  </div>
+</section>
+
+<section id="templates">
+  <div class="card">
+    <h2>分赛制论文写作模板</h2>
+    <p class="sub">四套可直接复制的骨架位于 <code>assets/templates/</code>。</p>
+    <div class="grid">
+      <div class="mini"><h4>中文数学建模竞赛</h4><p>摘要（逐问方法+结果+结论）→ 问题重述 → 问题分析 → 模型假设 → 符号说明 → 数据预处理 → 逐问「建模/求解/检验」→ 模型评价与推广 → 参考文献 → 附录。</p></div>
+      <div class="mini"><h4>英文数学建模竞赛</h4><p>Summary Sheet → Contents → Introduction（背景/重述/Our Work）→ Notations &amp; Assumptions → 逐问建模 → Strengths/Weaknesses → Conclusion → Memorandum/Open Letter → References → Appendix。</p></div>
+      <div class="mini"><h4>统计建模 / 市场调查</h4><p>摘要 → 绪论（背景/目的/意义/综述/创新/技术路线）→ 调查方案与质量控制 → 信效度检验 → 描述统计 → 专题模型章 → 模型评价 → 结论建议 → 问卷、代码与结果附录。</p></div>
+      <div class="mini"><h4>学术 / 行业分析报告</h4><p>学术型：0引言 → 数据来源 → 影响因素 → 评价/预测模型 → 结束语（含优缺点与改进）+ 审稿意见回复；投资型：宏观 → 行业 → 个股财务与技术面 → 组合与复盘 → 风险提示。</p></div>
+    </div>
+    <h3>摘要万能句式</h3>
+    <div class="flow">针对问题一，首先对……进行……处理（缺失值/异常值/无量纲化/正态性检验），随后建立……模型，求解得到……（关键数值/排名/方案），表明……。
+针对问题二，在……基础上引入……，构建……模型，并通过……检验验证，得到……。</div>
+    <h3>图表与引文规范</h3>
+    <ul>
+      <li>表题置上、图题置下，注明单位与数据来源；正文必须引用并解读图表结论。</li>
+      <li>公式连续编号，变量首次出现即定义；全文符号与单位保持统一。</li>
+      <li>参考文献按 GB/T 7714 顺序编码制，数据与软件来源同样标注。</li>
+      <li>英文赛术语前后一致（如 entropy weight、grey prediction 不混用）。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="models">
+  <div class="card">
+    <h2>问题—模型快速决策表</h2>
+    <table>
+      <thead><tr><th style="width:20%">问题目标</th><th style="width:36%">首选方法</th><th>增强与检验</th></tr></thead>
+      <tbody>
+        <tr><td>找影响因素 / 判显著性</td><td>相关性、灰色关联 GRA、卡方、Logistic / 线性回归、SEM</td><td>VIF、岭回归 / Lasso、RFE、GBDT 特征重要性、WLS / 2SLS</td></tr>
+        <tr><td>评价 / 排名 / 分级</td><td>熵权法、熵值法、CRITIC、AHP、因子得分</td><td>TOPSIS、模糊综合评价、组合赋权、t-SNE 降维、排序稳健性</td></tr>
+        <tr><td>数值预测 / 趋势外推</td><td>GM(1,1)、ARIMA / SARIMA、多元回归、SVR</td><td>网格搜索、交叉验证、XGBoost / LightGBM、BP、LSTM、小波、ARCH/GARCH</td></tr>
+        <tr><td>分类 / 判别 / 异常识别</td><td>Logistic、KNN、SVM、CART、随机森林</td><td>XGBoost / LightGBM、BP、K-means / 模糊聚类、混淆矩阵与准确率对比</td></tr>
+        <tr><td>最优化 / 路径与配比</td><td>线性 / 整数 / 非线性规划、鲁棒优化、多目标优化</td><td>贪心、模拟退火、遗传算法、粒子群、Nelder-Mead、Monte Carlo、灵敏度分析</td></tr>
+        <tr><td>机理与专业量化</td><td>热阻模型、氨基酸评分 AAS、需求交叉弹性</td><td>最小二乘拟合、交互效应、似然比检验、非线性优化</td></tr>
+        <tr><td>问卷与公众态度</td><td>抽样设计、信度 Cronbach's α、效度 KMO/Bartlett</td><td>描述统计、卡方、聚类分群、Logistic、AMOS-SEM、机器学习预测</td></tr>
+      </tbody>
+    </table>
+    <h3>标准建模闭环</h3>
+    <div class="flow">问题拆解 → 数据清洗 → 描述统计与可视化 → 假设与符号 → 主模型建立 → 参数求解
+→ 结果解读 → 检验/对比 → 灵敏度与稳健性 → 逐问结论与建议</div>
+    <div class="note">模型适用条件、步骤、检验指标与常见避坑见 <code>references/modeling-playbook.md</code>。</div>
+  </div>
+</section>
+
+<section id="chains">
+  <div class="card">
+    <h2>从真实作品提炼的组合建模链路（精选）</h2>
+    <p class="sub">完整 19 条链路见 <code>references/model-chains.md</code>。</p>
+    <div class="chain"><b>① 培训 / 机构能力评价</b><br>库克距离 → Pearson + GRA → 因子得分 → 熵权 TOPSIS → 决策树 / 随机森林特征重要性</div>
+    <div class="chain"><b>② 产业发展六问</b><br>Logistic 回归 → GM(1,1) → SVR → SVM 拟合 → KNN → TOPSIS + 公开信</div>
+    <div class="chain"><b>③ 周期与动量识别</b><br>小波分析 / 小波变换 → GM(1,1) → 熵权 TOPSIS 或模糊聚类 → 相关 / Logistic 验证</div>
+    <div class="chain"><b>④ 机理驱动形状优化</b><br>热阻模型 → 模拟退火—粒子群自适应优化 → 遗传算法对比 → 敏感性分析</div>
+    <div class="chain"><b>⑤ 多期资源分配</b><br>因素函数预测 → 线性规划 → 贪心处理超额 → 盒式不确定集鲁棒优化 → 弹性指数 + 模拟退火 + Monte Carlo</div>
+    <div class="chain"><b>⑥ 满意度与前景评价</b><br>信效度 → RFE / GBDT 筛因素 → CRITIC + 模糊综合评价 → BP 神经网络预测</div>
+    <div class="chain"><b>⑦ 大型问卷调查全链</b><br>抽样与误差控制 → 信效度 → 卡方 → 聚类分群 → 灰色关联 / Logistic / SEM → 决策树 / LightGBM → ARIMA / SARIMA 预测</div>
+    <div class="chain"><b>⑧ 价格多维预测</b><br>ARIMA + 网格搜索 → XGBoost 驱动因素 → LSTM 长短期预测 → ARCH/GARCH 波动性 + 稳健性检验</div>
+    <div class="chain"><b>⑨ 实验配比优化</b><br>Q-Q → 最小二乘 → 交互效应 → 共线性/异方差/内生性检验 → WLS / 2SLS → 非线性回归 → 似然比检验</div>
+  </div>
+</section>
+
+<section id="quality">
+  <div class="card">
+    <h2>质量控制、匿名与提交规范</h2>
+    <div class="grid">
+      <div class="mini"><h4>检验完整性</h4><p>回归查显著性与共线性；时序查平稳性/定阶/误差；分类查交叉验证与混淆矩阵；评价查权重与排序稳健性；优化查可行性与灵敏度；问卷查信效度与拟合指标。</p></div>
+      <div class="mini"><h4>常见扣分点</h4><p>摘要只写方法不写结果；问题分析不复述而讲选型理由；模型堆叠无检验；图表无编号解读；结论与附件数值不一致；英文赛遗漏备忘录。</p></div>
+      <div class="mini"><h4>匿名化范围</h4><p>封面、页眉页脚、正文、图表标题与图内文字、文档属性、代码注释、文件名与压缩包路径，一律清除个人、单位、参赛编号与联系方式。</p></div>
+      <div class="mini"><h4>自检工具</h4><p><code>scripts/audit_paper.py &lt;路径&gt;</code> 审计章节、图表公式编号、占位符与摘要正文数值一致；<code>scripts/check_anonymity.py &lt;路径&gt;</code> 扫描身份标签、手机号、邮箱与编号模式，支持 <code>--words-file</code> 外部词表。</p></div>
+    </div>
+    <h3>提交物清单</h3>
+    <ul>
+      <li>匿名论文（PDF + 可编辑版，按赛题要求）；结果表、原始数据与代码压缩包</li>
+      <li>附录（问卷、代码、补充图表）、承诺书、查重报告</li>
+      <li>英文赛按题目要求提交 Summary Sheet 与备忘录/公开信</li>
+    </ul>
+    <div class="note">逐项打勾清单见 <code>assets/checklist.md</code>；备赛节奏与协作建议见 <code>references/workflow-and-quality.md</code>。</div>
+  </div>
+</section>
+
+<footer>数学建模竞赛方法论 Skill · 已安装至用户技能目录并打包分发 · 内容均已脱敏</footer>
+</div>
+<script>
+  document.querySelectorAll('nav button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('active')});
+      document.querySelectorAll('section').forEach(function(x){x.classList.remove('active')});
+      b.classList.add('active');
+      document.getElementById(b.dataset.t).classList.add('active');
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+  });
+</script>
+</body>
+</html>
